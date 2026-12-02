@@ -30,6 +30,20 @@
 
 [跨腳本支援選股欄位的官方教學](https://www.xq.com.tw/lesson/xspractice/xs%E6%8C%87%E6%A8%99-%E7%AD%96%E7%95%A5%E9%9B%B7%E9%81%94-%E8%87%AA%E5%8B%95%E4%BA%A4%E6%98%93%EF%BC%9A%E6%94%AF%E6%8F%B4%E9%81%B8%E8%82%A1%E6%AC%84%E4%BD%8D/) 說明 15.01 後，具相應權限時可在指標／雷達／交易使用選股欄位。不能僅憑「選股欄位」分類全面准許或禁止；仍需看個別欄位、F7、資料權限與版本。該教學對警示／交易預設對位的舊敘述與現行 SetAlign 頁有差異，需保留差異並核對目標環境。
 
+## 美股財報欄位
+
+[XSHelp 更新說明](https://xshelp.xq.com.tw/XSHelp/)在 v7.21.01／v3.21.01 條目列出擴充美股支援的選股欄位。[XQ 7.21.02／3.21.02 公告](https://www.xq.com.tw/announce/17597/)也概述美股財報欄位擴充，並列出含財報欄位的指標編譯修正。要寫目標腳本，先核對該版 XQ 的 F7 與[選股財務欄位](https://xshelp.xq.com.tw/XSHelp/lists?a=FFINANCE)中個別頁的支援商品、頻率、單位與資料權限。
+
+| 欄位 | 對美股使用有影響的差異 |
+|---|---|
+| [自由現金流量](https://xshelp.xq.com.tw/XSHelp/?HelpName=%E8%87%AA%E7%94%B1%E7%8F%BE%E9%87%91%E6%B5%81%E9%87%8F&group=FFINANCE) | 支援季、年，以百萬美元表示。美股取自財務比率表，跨市場比較前先核對計算口徑。 |
+| [研發費用](https://xshelp.xq.com.tw/XSHelp/?HelpName=%E7%A0%94%E7%99%BC%E8%B2%BB%E7%94%A8&group=FFINANCE) | 支援季、年。個別頁排除金融、壽險、產險及證券股，選股時需處理缺值與產業範圍。 |
+| [每人營業利益](https://xshelp.xq.com.tw/XSHelp/?HelpName=%E6%AF%8F%E4%BA%BA%E7%87%9F%E6%A5%AD%E5%88%A9%E7%9B%8A&group=FFINANCE) | 個別頁的頻率總表列季、年，內文對美股限定年。公司未提供時可能回傳 0，排序前先決定如何處理。 |
+| [每股現金流量](https://xshelp.xq.com.tw/XSHelp/?HelpName=%E6%AF%8F%E8%82%A1%E7%8F%BE%E9%87%91%E6%B5%81%E9%87%8F&group=FFINANCE) | 個別頁將美股來源列為每股淨現金流入，單位欄卻標記百萬美元。先核對目標資料的尺度，再做單位換算或跨市場比較。 |
+| [當期財報截止日](https://xshelp.xq.com.tw/XSHelp/?HelpName=%E7%95%B6%E6%9C%9F%E8%B2%A1%E5%A0%B1%E6%88%AA%E6%AD%A2%E6%97%A5&group=FFINANCE)、[EPS法說公佈值](https://xshelp.xq.com.tw/XSHelp/?HelpName=EPS%E6%B3%95%E8%AA%AA%E5%85%AC%E4%BD%88%E5%80%BC&group=FFINANCE) | 截止日是報表期末。法說 EPS 可能採非 GAAP 且與財報 EPS 有不同發布時間。回測仍需確認 XQ 可取得資料的日期。 |
+
+以上依 2026-12-02 取得的個別說明頁。離線索引可用 `python scripts/lookup.py 自由現金流量 --kind selection` 找官方頁；看見名稱或既有索引結果後，仍要查目標市場與版本。
+
 ## 欄位位移與變數位移
 
 日線腳本內先把月營收存進變數，再用變數 `[1]`，取得的是前一個日線運算留下的值，可能仍是同一個月營收。要比較不同月期，使用欄位自身的位移，再存成兩個變數：

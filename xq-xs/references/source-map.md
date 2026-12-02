@@ -60,6 +60,12 @@ python scripts/lookup.py SDT_GetValue --source supplement --json
 - `articles-index.json` 於 2026-11-09 整理指定分類頁可見的 11 篇文章，另加入指定的 ChatGPT／XS 文章，共 12 篇，保留各自刊登日期。它與 help 原有的 22 篇語法運用文章是不同索引，未聲稱涵蓋全部文章或取代現行 XSHelp。
 - `supplement-index.json` 的 50 筆名稱另附 `checked_on` 與 `evidence`。`catalog-entry` 只證明官方 SDT 清單可見；`help-page` 表示本次讀過個別頁面，均不是編譯結果或最低版本保證。上游文章與 ZIP 雜湊另記於 `upstream-xscript.json`。
 
+## 近期版本查核
+
+2026-12-02 查核 [XSHelp 更新說明](https://xshelp.xq.com.tw/XSHelp/)與 [7.21.02／3.21.02 產品公告](https://www.xq.com.tw/announce/17597/)。產品公告涵蓋版本與修正，欄位的市場、頻率和單位需回到個別頁。代表性美股欄位見 [資料與時間](data-and-time.md#美股財報欄位)。
+
+同日重取[官方 xscript 附件](upstream-xscript.md)，SHA-256 與既有紀錄相同。[XScript_Preset](https://github.com/sysjust-xq/XScript_Preset) 的 HEAD 同為 `d15a4157ccb2c439b3633dec200808924a7f83a7`，仍可使用原固定索引。新查到的欄位說明以現行 XSHelp 為連結來源。
+
 ## 開啟原文與衝突處理
 
 1. 先讀個別函數／欄位頁的簽章與支援條件，再找同類型的少量 preset。

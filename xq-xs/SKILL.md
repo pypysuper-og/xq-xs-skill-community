@@ -1,6 +1,8 @@
 ---
 name: xq-xs
 description: Write, explain, debug, review, and refactor XS/XScript for XQ; optionally compile indicators, screening, alerts, and autotrade through an installed XQ Windows desktop. Use for .xs code, compiler errors, fields/frequencies, XSHelp and official examples. Excludes generic broker APIs, investment picks, and non-XQ EasyLanguage projects.
+metadata:
+  version: "0.3.1"
 ---
 
 # XQ／XS 腳本
@@ -15,7 +17,7 @@ description: Write, explain, debug, review, and refactor XS/XScript for XQ; opti
 |---|---|
 | 選腳本類型、輸出或函數回傳型別 | [script-types.md](references/script-types.md) |
 | 宣告、流程、序列、語法移植 | [language.md](references/language.md) |
-| GetField／GetQuote、欄位單位、跨頻率、資料發布時間 | [data-and-time.md](references/data-and-time.md) |
+| GetField／GetQuote、欄位單位、跨頻率、資料發布時間、美股財報 | [data-and-time.md](references/data-and-time.md) |
 | 自訂函數、陣列、逐筆狀態、遞迴指標 | [functions-and-state.md](references/functions-and-state.md) |
 | 選股、OutputField、排行、警示重複觸發 | [screening-and-alerts.md](references/screening-and-alerts.md) |
 | SetPosition、委託、成交、退出或反手 | [autotrade.md](references/autotrade.md) |
