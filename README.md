@@ -8,7 +8,7 @@
 
 **選股條件、技術指標、策略雷達、交易腳本——從一句想法，到有來源可查的程式草稿。**
 
-[![Release v0.3.1](https://img.shields.io/badge/release-v0.3.1-0f766e?style=flat-square)](https://github.com/pypysuper-og/xq-xs-skill-community/releases/tag/v0.3.1) [![繁體中文](https://img.shields.io/badge/語言-繁體中文-2563eb?style=flat-square)](README.md) [![Community](https://img.shields.io/badge/社群維護-非官方-ea580c?style=flat-square)](xq-xs/THIRD_PARTY_NOTICES.md) [![MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE)
+[![Releases](https://img.shields.io/badge/releases-GitHub-0f766e?style=flat-square)](https://github.com/pypysuper-og/xq-xs-skill-community/releases) [![繁體中文](https://img.shields.io/badge/語言-繁體中文-2563eb?style=flat-square)](README.md) [![Community](https://img.shields.io/badge/社群維護-非官方-ea580c?style=flat-square)](xq-xs/THIRD_PARTY_NOTICES.md) [![MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE)
 
 [下載最新 Skill](https://github.com/pypysuper-og/xq-xs-skill-community/releases/latest) · [直接看 Skill](xq-xs/SKILL.md) · [原創範例](xq-xs/references/examples.md) · [回報問題](https://github.com/pypysuper-og/xq-xs-skill-community/issues)
 
@@ -19,20 +19,6 @@
 **XQ × XS Community** 是一套面向台灣投資與交易者的 AI Agent Skill。讓支援 `SKILL.md` 的 AI 助手，依照整理好的 XS 規則與官方來源，協助你把想法寫成程式、讀懂既有腳本，並找出資料引用與交易狀態中的盲點。
 
 你專注在交易邏輯；AI 協助查語法、整理程式與說明依據，最後在你的 XQ 環境中編譯、檢查與驗證。
-
-## v0.3.1 美股財報欄位與新版 XQ 公告
-
-更新[美股財報欄位查證](xq-xs/references/data-and-time.md#美股財報欄位)，涵蓋市場、資料期別、年度限定及單位差異。將新版指標編譯修正與雲端運算暫停連回[驗證指南](xq-xs/references/review-and-validation.md)。本版依官方頁面查證，未在 XQ 編譯或執行。
-
-## v0.3.0：補進官方 Skill 的實用參考
-
-已下載並檢查 [XQ〈用 ChatGPT 寫 XS 腳本〉](https://www.xq.com.tw/xstrader/%E7%94%A8chatgpt%E5%AF%ABxs%E8%85%B3%E6%9C%AC/) 所附的 xscript ZIP，從中挑出 SDT、Group、版本與資料語義等值得整合的部分，再核對代表性的官方頁面。
-
-- 新增 [SDT／Group 參考](xq-xs/references/data-structures.md)，說明商品表、策略共享表、條件寫入與商品清單的用途。
-- 加入 50 筆補充識別資料：38 個 SDT 名稱與 12 項 API／宣告；CLI 以 `--source supplement` 或 `all` 查找，JSON 保留查證日與證據層級。
-- 補充資料對位、欄位支援／缺值、統計與輸出參數，以及跨頻率文件的版本差異。
-
-本次發布的是重新撰寫的摘要與來源資訊。來源包未附授權檔，沒有將其手冊、範例或 checker 直接納入；完整採用範圍與 ZIP 雜湊見 [上游審查](xq-xs/references/upstream-xscript.md)。新增 API 參考尚未做 XQ 實機編譯或執行。
 
 ## 先試一句話
 
@@ -84,9 +70,9 @@
 
 ## 讓 Agent 寫 XS，再交給 XQ 編譯
 
-自 v0.2.0 起附桌面編譯工具，讓 Agent 執行「寫程式 → CLI 編譯 → 讀錯誤 → 修正 → 再編譯」。**必須另外安裝、開啟並登入 XQ 個人版，並提供可互動的 Windows 桌面。** Skill 本身沒有附獨立 XS 編譯器；CLI 可以直接使用，但編譯工作仍由 XQ 完成。只查語法與寫作不需要開啟 XQ。
+Skill 隨附桌面編譯工具，讓 Agent 執行「寫程式 → CLI 編譯 → 讀錯誤 → 修正 → 再編譯」。**必須另外安裝、開啟並登入 XQ 個人版，並提供可互動的 Windows 桌面。** Skill 本身沒有附獨立 XS 編譯器；CLI 可以直接使用，但編譯工作仍由 XQ 完成。只查語法與寫作不需要開啟 XQ。
 
-建議使用 [uv](https://docs.astral.sh/uv/) 管理 Python 環境。套件內附 `pyproject.toml`、`.python-version` 與 `uv.lock`，固定已實測的 **Python 3.13.5**，目前零第三方 Python 依賴。uv 會在 Skill 目錄建立自己的 `.venv`，不需手動啟用；v0.2.0 及後續 Release ZIP 均包含這些設定。
+建議使用 [uv](https://docs.astral.sh/uv/) 管理 Python 環境。套件內附 `pyproject.toml`、`.python-version` 與 `uv.lock`，固定已實測的 **Python 3.13.5**，目前零第三方 Python 依賴。uv 會在 Skill 目錄建立自己的 `.venv`，不需手動啟用。
 
 以下從本專案根目錄執行。操作期間讓鍵盤滑鼠空閒，工具會切換到 XQ：
 
@@ -111,13 +97,11 @@ CLI 每次建立獨立測試腳本，先比對編輯器來源與類型，再觸�
 
 實測只編譯，沒有執行策略、回測或送單。此工具依賴 XQ 桌面介面，尚未驗證無頭 CI、鎖定桌面或其他 XQ 版本；自訂函數目前不在 CLI 支援範圍。完整前提、結束碼與 Agent 修正流程見 [桌面編譯指南](xq-xs/references/desktop-compile.md)，實測證據範圍見 [編譯驗證紀錄](docs/compilation-validation.md)。
 
-**目前的 Release ZIP 包含桌面編譯工具及 uv 環境設定。** 安裝或更新時保留完整 `xq-xs/` 資料夾。
-
 ## 開始使用
 
 ### 1. 取得套件
 
-到 [Releases](https://github.com/pypysuper-og/xq-xs-skill-community/releases/latest) 下載 `xq-xs-community-v0.3.1.zip` 並解壓。需要核對檔案時，使用同頁的 `.sha256` 檔。
+到 [最新發行版](https://github.com/pypysuper-og/xq-xs-skill-community/releases/latest) 下載 Skill ZIP 並解壓。需要核對檔案時，使用同頁的 `.sha256` 檔。
 
 也可以下載或 clone 本專案；要安裝的是完整 `xq-xs/` 資料夾。
 
