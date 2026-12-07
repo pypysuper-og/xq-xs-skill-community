@@ -101,7 +101,7 @@ CLI 每次建立獨立測試腳本，先比對編輯器來源與類型，再觸�
 
 ### 1. 取得套件
 
-到 [最新發行版](https://github.com/pypysuper-og/xq-xs-skill-community/releases/latest) 下載 Skill ZIP 並解壓。需要核對檔案時，使用同頁的 `.sha256` 檔。
+到 [最新發行版](https://github.com/pypysuper-og/xq-xs-skill-community/releases/latest) 下載 Skill ZIP 並解壓。需要固定版本時，可下載 [v0.3.2](https://github.com/pypysuper-og/xq-xs-skill-community/releases/tag/v0.3.2)，並以同頁的 `.sha256` 檔核對。歷次變更見 [版本沿革](CHANGELOG.md)。
 
 也可以下載或 clone 本專案；要安裝的是完整 `xq-xs/` 資料夾。
 
@@ -137,12 +137,13 @@ Copy-Item -LiteralPath '.\xq-xs' -Destination $destination -Recurse
 
 ## 官方來源與最新參考日期
 
-**主要索引查閱基準為 2026-10-21；官方 Skill 與精選 API 補充於 2026-11-09 核對。**
+**2026-12-07 查核 XSHelp 更新說明及指定條目；舊離線索引未全面刷新。**
 
 | 官方來源 | 本專案最新查閱日 | 查閱時的版本／範圍 |
 |---|---|---|
-| [XSHelp 線上說明書](https://xshelp.xq.com.tw/XSHelp/) | **2026-10-21** | 首頁列企業版 **v7.20.03**／個人版 **v3.20.03**；核心語法與 API 另參照個別頁面 |
-| [sysjust-xq/XScript_Preset](https://github.com/sysjust-xq/XScript_Preset) | **2026-10-21** | `main` 最新 commit 為 [`d15a415`](https://github.com/sysjust-xq/XScript_Preset/commit/d15a4157ccb2c439b3633dec200808924a7f83a7)，提交日期 **2026-09-17**；索引固定於此版本 |
+| [XSHelp 線上說明書](https://xshelp.xq.com.tw/XSHelp/) | **2026-12-07** | 首頁列企業版 **v7.21.01**／個人版 **v3.21.01**；另查指定財報欄位與 API，未逐頁刷新整站 |
+| [XQ 產品公告](https://www.xq.com.tw/announce/17626/) | **2026-12-07** | 2026-12-03 公告 **7.21.03／3.21.03** 的平台修正；不是 XSHelp 更新版號 |
+| [sysjust-xq/XScript_Preset](https://github.com/sysjust-xq/XScript_Preset) | **2026-12-07** | `main` 最新 commit 為 [`d15a415`](https://github.com/sysjust-xq/XScript_Preset/commit/d15a4157ccb2c439b3633dec200808924a7f83a7)，提交日期 **2026-09-17**；索引仍固定於此版本 |
 | [官方 XS VS Code 擴充套件](https://marketplace.visualstudio.com/items?itemName=sysjust-xq.xs) | **2026-11-09** | 1.0.2／固定於 2023-04-26 的 [`c6101a5`](https://github.com/sysjust-xq/vscode-xs/commit/c6101a57676990160de656171bd72638d5758102)；只作編輯器規則參考 |
 | [XQ 程式語法文章](https://www.xq.com.tw/xstrader/category/程式語法/) | **2026-11-09** | 指定分類頁可見的 11 篇文章，附案例導讀；不是完整網站或即時 API 規格 |
 | [〈用 ChatGPT 寫 XS 腳本〉與所附 Skill](https://www.xq.com.tw/xstrader/%E7%94%A8chatgpt%E5%AF%ABxs%E8%85%B3%E6%9C%AC/) | **2026-11-09** | 文章刊於 2026-10-01，取得的 ZIP 修改於 2026-10-15；採用範圍及雜湊另有記錄 |

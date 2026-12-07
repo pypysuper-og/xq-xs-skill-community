@@ -2,14 +2,15 @@
 
 ## 最新官方參考日期
 
-主要索引沿用 **2026-10-21（台灣時間，UTC+8）** 的查閱基準；2026-11-09 另外檢查官方文章所附 Skill、SDT 清單及補充 API，沒有全面刷新舊索引。
+既有索引基準與本次查閱範圍分開記錄。以下日期均為台灣時間（UTC+8）；沒有全面刷新舊索引。
 
 | 來源 | 最新查閱日 | 查閱時觀察 |
 |---|---|---|
-| [XSHelp](https://xshelp.xq.com.tw/XSHelp/) | **2026-10-21** | 首頁最新列企業版 v7.20.03／個人版 v3.20.03 更新說明 |
-| [XScript_Preset](https://github.com/sysjust-xq/XScript_Preset) | **2026-10-21** | `main` 最新 commit 仍為 `d15a4157ccb2c439b3633dec200808924a7f83a7`，提交日期 2026-09-17 |
+| [XSHelp](https://xshelp.xq.com.tw/XSHelp/) | **2026-12-07** | 首頁仍列企業版 v7.21.01／個人版 v3.21.01 為最新 XS 更新說明；指定條目查核範圍見下方 |
+| [XQ 產品公告](https://www.xq.com.tw/announce/17626/) | **2026-12-07** | 獨立於 XSHelp 的 7.21.03／3.21.03 平台修正，公告刊於 2026-12-03 |
+| [XScript_Preset](https://github.com/sysjust-xq/XScript_Preset) | **2026-12-07** | `main` 的 commit 與 tree 均未變；1,419 個 XS 路徑與 blob SHA 仍與既有索引相符 |
 | [官方文章所附 xscript Skill](https://www.xq.com.tw/xstrader/%E7%94%A8chatgpt%E5%AF%ABxs%E8%85%B3%E6%9C%AC/) | **2026-11-09** | 下載 2026-10-15 ZIP，記錄 18 個成員雜湊；採用範圍見 [來源審查](upstream-xscript.md) |
-| [SDT 官方清單](https://xshelp.xq.com.tw/XSHelp/lists?a=SDTFUNC) 與補充 API | **2026-11-09** | 清單 38 個名稱，加 12 項個別函數／宣告；查證層級逐項記錄 |
+| [SDT 官方清單](https://xshelp.xq.com.tw/XSHelp/lists?a=SDTFUNC) 與補充 API | **2026-12-07**（僅 SDT 清單） | 38 個清單名稱未變；2026-11-09 建立的補充索引仍保留逐項證據日期 |
 
 這是來源查閱日期，並非所有 API 的更新日期。離線快照的來源日期、索引整併日期與逐項查證範圍仍依下文分別說明。
 
@@ -65,6 +66,8 @@ python scripts/lookup.py SDT_GetValue --source supplement --json
 2026-12-02 查核 [XSHelp 更新說明](https://xshelp.xq.com.tw/XSHelp/)與 [7.21.02／3.21.02 產品公告](https://www.xq.com.tw/announce/17597/)。產品公告涵蓋版本與修正，欄位的市場、頻率和單位需回到個別頁。代表性美股欄位見 [資料與時間](data-and-time.md#美股財報欄位)。
 
 同日重取[官方 xscript 附件](upstream-xscript.md)，SHA-256 與既有紀錄相同。[XScript_Preset](https://github.com/sysjust-xq/XScript_Preset) 的 HEAD 同為 `d15a4157ccb2c439b3633dec200808924a7f83a7`，仍可使用原固定索引。新查到的欄位說明以現行 XSHelp 為連結來源。
+
+2026-12-07 重查 XSHelp 首頁所列的 57 個財報欄位與 21 個指定核心條目（含 5 個 `xfMin_` 函數及兩種「收盤價」命名空間）。修正 20 分鐘支援的說明，並補上舊索引未收錄的[美股現金及約當現金及短期投資欄位](data-and-time.md#美股財報欄位)。首頁未標示該組 XS 更新說明的發布日期；查閱日期也不代表各個頁面的更新日。12 月 3 日的產品公告另用於[平台異常診斷](review-and-validation.md#依問題選檢查)，不據此新增 XS API 或報價欄位。
 
 ## 開啟原文與衝突處理
 

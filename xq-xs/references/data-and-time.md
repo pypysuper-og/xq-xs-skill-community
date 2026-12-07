@@ -41,8 +41,9 @@
 | [每人營業利益](https://xshelp.xq.com.tw/XSHelp/?HelpName=%E6%AF%8F%E4%BA%BA%E7%87%9F%E6%A5%AD%E5%88%A9%E7%9B%8A&group=FFINANCE) | 個別頁的頻率總表列季、年，內文對美股限定年。公司未提供時可能回傳 0，排序前先決定如何處理。 |
 | [每股現金流量](https://xshelp.xq.com.tw/XSHelp/?HelpName=%E6%AF%8F%E8%82%A1%E7%8F%BE%E9%87%91%E6%B5%81%E9%87%8F&group=FFINANCE) | 個別頁將美股來源列為每股淨現金流入，單位欄卻標記百萬美元。先核對目標資料的尺度，再做單位換算或跨市場比較。 |
 | [當期財報截止日](https://xshelp.xq.com.tw/XSHelp/?HelpName=%E7%95%B6%E6%9C%9F%E8%B2%A1%E5%A0%B1%E6%88%AA%E6%AD%A2%E6%97%A5&group=FFINANCE)、[EPS法說公佈值](https://xshelp.xq.com.tw/XSHelp/?HelpName=EPS%E6%B3%95%E8%AA%AA%E5%85%AC%E4%BD%88%E5%80%BC&group=FFINANCE) | 截止日是報表期末。法說 EPS 可能採非 GAAP 且與財報 EPS 有不同發布時間。回測仍需確認 XQ 可取得資料的日期。 |
+| [現金及約當現金及短期投資](https://xshelp.xq.com.tw/XSHelp/?HelpName=%E7%8F%BE%E9%87%91%E5%8F%8A%E7%B4%84%E7%95%B6%E7%8F%BE%E9%87%91%E5%8F%8A%E7%9F%AD%E6%9C%9F%E6%8A%95%E8%B3%87&group=FFINANCE) | 選股財務欄位，別名 `Cash&ShortTermInvestments`。個別頁只列美股、季與年，單位為百萬美元；列出指標、選股、警示、交易及函數。舊離線索引未收錄此名稱，直接查官方頁。 |
 
-以上依 2026-12-02 取得的個別說明頁。離線索引可用 `python scripts/lookup.py 自由現金流量 --kind selection` 找官方頁；看見名稱或既有索引結果後，仍要查目標市場與版本。
+以上依 2026-12-02 與 2026-12-07 查閱的個別說明頁。離線索引可用 `python scripts/lookup.py 自由現金流量 --kind selection` 找官方頁；看見名稱或既有索引結果後，仍要查目標市場與版本。
 
 ## 欄位位移與變數位移
 
@@ -61,8 +62,8 @@ PriorRevenue = GetField("月營收", "M")[1];
 - `CurrentBar` 是目前運算的主頻率 bar 編號，不是交易所的全歷史資料總數。
 - `SetTotalBar` 控制腳本執行前讀取與運算的資料範圍；`SetBackBar` 控制指定頻率最大引用筆數。兩者不互相取代，也不能保證新上市商品真的有足夠資料。[SetTotalBar](https://xshelp.xq.com.tw/XSHelp/?HelpName=SetTotalBar&group=GENERALFUNC)、[SetBackBar](https://xshelp.xq.com.tw/XSHelp/?HelpName=SetBackBar&group=GENERALFUNC)
 - 跨頻率每個序列分別確認引用範圍。分鐘腳本讀取日／週值時，該日／週可能尚未結束；不要假設讀到的都是完成期別。
-- `xf_`／`xfMin_` 系列並非所有腳本通用。例如 [xfMin_CrossOver](https://github.com/sysjust-xq/XScript_Preset/blob/d15a4157ccb2c439b3633dec200808924a7f83a7/%E5%87%BD%E6%95%B8/%E8%B7%A8%E9%A0%BB%E7%8E%87/xfMin_CrossOver.xs) 明示選股限制。先查實際函數與版本。
-- 本次核對的 [xfMin_EMA 固定原始碼](https://github.com/sysjust-xq/XScript_Preset/blob/d15a4157ccb2c439b3633dec200808924a7f83a7/%E5%87%BD%E6%95%B8/%E8%B7%A8%E9%A0%BB%E7%8E%87/xfMin_EMA.xs) 已列 2、3、20 分鐘，但 [個別說明頁](https://xshelp.xq.com.tw/XSHelp/?HelpName=xfMin_EMA&group=FREQUENCYFUNC) 的清單仍未列這幾項。依目標環境的系統函數版本查證；不能由一個版本推論所有頻率或所有 xfMin 函數都通用。
+- [xfMin_EMA](https://xshelp.xq.com.tw/XSHelp/?HelpName=xfMin_EMA&group=FREQUENCYFUNC)、[xfMin_CrossOver](https://xshelp.xq.com.tw/XSHelp/?HelpName=xfMin_CrossOver&group=FREQUENCYFUNC)、[xfMin_CrossUnder](https://xshelp.xq.com.tw/XSHelp/?HelpName=xfMin_CrossUnder&group=FREQUENCYFUNC)、[xfMin_GetValue](https://xshelp.xq.com.tw/XSHelp/?HelpName=xfMin_GetValue&group=FREQUENCYFUNC) 與 [xfMin_GetBoolean](https://xshelp.xq.com.tw/XSHelp/?HelpName=xfMin_GetBoolean&group=FREQUENCYFUNC) 的個別頁均已列 `"20"`（20 分鐘），但仍限台股與台期權，不適用於 XS 選股、自訂排行或選股回測。不要推及其他 `xfMin_` 函數。
+- 這五個函數的固定版本原始碼（例如 [xfMin_EMA](https://github.com/sysjust-xq/XScript_Preset/blob/d15a4157ccb2c439b3633dec200808924a7f83a7/%E5%87%BD%E6%95%B8/%E8%B7%A8%E9%A0%BB%E7%8E%87/xfMin_EMA.xs)）也列 `"2"`、`"3"`，其 XSHelp 頁未列。用到這兩種頻率時，標註來源差異，依目標 XQ 環境的系統函數版本查證；不可視為已驗證支援。
 - `Date`／`Time` 所屬 bar 的時間和 `CurrentDate`／`CurrentTime` 的現行時間不同；回測中不要以電腦現在日期冒充歷史時點。
 
 ## Tick 與單位

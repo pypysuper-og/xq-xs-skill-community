@@ -2,7 +2,7 @@
 name: xq-xs
 description: Write, explain, debug, review, and refactor XS/XScript for XQ; optionally compile indicators, screening, alerts, and autotrade through an installed XQ Windows desktop. Use for .xs code, compiler errors, fields/frequencies, XSHelp and official examples. Excludes generic broker APIs, investment picks, and non-XQ EasyLanguage projects.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # XQ／XS 腳本
