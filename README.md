@@ -101,7 +101,7 @@ CLI 每次建立獨立測試腳本，先比對編輯器來源與類型，再觸�
 
 ### 1. 取得套件
 
-到 [最新發行版](https://github.com/pypysuper-og/xq-xs-skill-community/releases/latest) 下載 Skill ZIP 並解壓。需要固定版本時，可下載 [v0.3.2](https://github.com/pypysuper-og/xq-xs-skill-community/releases/tag/v0.3.2)，並以同頁的 `.sha256` 檔核對。歷次變更見 [版本沿革](CHANGELOG.md)。
+到 [最新發行版](https://github.com/pypysuper-og/xq-xs-skill-community/releases/latest) 下載 Skill ZIP 並解壓。需要固定版本時，可下載 [v0.3.3](https://github.com/pypysuper-og/xq-xs-skill-community/releases/tag/v0.3.3)，並以同頁的 `.sha256` 檔核對。歷次變更見 [版本沿革](CHANGELOG.md)。
 
 也可以下載或 clone 本專案；要安裝的是完整 `xq-xs/` 資料夾。
 

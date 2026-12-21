@@ -49,6 +49,8 @@ uv run --locked python scripts/xq_compile.py compile assets/examples/ma-autotrad
 
 成功／失敗以包含**本次唯一腳本名稱**的 XQ 編譯輸出確認；不以舊結果、檔案存在或視窗出現當作成功。JSON 包含來源雜湊、類型、XQ 版本、`source_matches`、`type_matches`、輸出與 `evidence_dir`。
 
+如果編譯通過，卻在使用自訂腳本時看到 `1004`、`1003`／`LoadLibrary` 或 Windows 封鎖通知，請改查 [自訂腳本載入失敗](review-and-validation.md#windows-11-自訂腳本載入失敗)，不要把載入錯誤當成編譯錯誤反覆修稿。
+
 詳細錯誤有兩種讀取方式：
 
 1. XQ 若有保存文字，工具以唯讀方式查詢該唯一名稱的本機紀錄，回傳 `diagnostics` 與 `raw_compiler_messages`。不解碼或寫入資料庫中的其他腳本。
